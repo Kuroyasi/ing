@@ -39,7 +39,7 @@
     startTimer();
     document.getElementById('stamp').textContent=new Intl.DateTimeFormat('ko-KR',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date());
     let digitsRevealed=false;
-    function setInlineQr(show){const row=document.getElementById('credentialRow');row.classList.toggle('qr-active',show);document.getElementById('idNumber').textContent=show?'00.00.00':'070611 - '+(digitsRevealed?'3244781':'•••••••');document.getElementById('extraMask').classList.toggle('is-hidden',show);document.getElementById('dateIssuer').classList.toggle('is-hidden',show);document.getElementById('qrButton').textContent=show?'상세정보 표시':'QR정보 표시';const qr=document.getElementById('inlineQr');qr.classList.toggle('show',show);if(show){const data=encodeURIComponent('데모 | 모바일 신분증 | 이름: 유도건 | 생년월일: 2007.06.11');qr.innerHTML='<img alt="데모 QR 코드" src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data='+data+'">'}else{qr.innerHTML=''}document.getElementById('privacySwitch').setAttribute('aria-checked',String(digitsRevealed))}
+    function setInlineQr(show){const row=document.getElementById('credentialRow');row.classList.toggle('qr-active',show);document.getElementById('idNumber').textContent=show?'07.06.11':'070611 - '+(digitsRevealed?'3244781':'•••••••');document.getElementById('extraMask').classList.toggle('is-hidden',show);document.getElementById('dateIssuer').classList.toggle('is-hidden',show);document.getElementById('qrButton').textContent=show?'상세정보 표시':'QR정보 표시';const qr=document.getElementById('inlineQr');qr.classList.toggle('show',show);if(show){const data=encodeURIComponent('데모 | 모바일 신분증 | 이름: 유도건 | 생년월일: 2007.06.11');qr.innerHTML='<img alt="데모 QR 코드" src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data='+data+'">'}else{qr.innerHTML=''}document.getElementById('privacySwitch').setAttribute('aria-checked',String(digitsRevealed))}
     document.getElementById('privacySwitch').addEventListener('click',()=>{digitsRevealed=!digitsRevealed;document.getElementById('privacySwitch').setAttribute('aria-checked',String(digitsRevealed));if(!document.getElementById('credentialRow').classList.contains('qr-active'))document.getElementById('idNumber').innerHTML='070611 - <span class="masked" id="idDigits">'+(digitsRevealed?'3244781':'•••••••')+'</span>'});const inlineQr=document.getElementById('inlineQr');inlineQr.addEventListener('click',()=>setInlineQr(false));inlineQr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setInlineQr(false)}});
     document.getElementById('imagePicker').addEventListener('change',e=>{const file=e.target.files?.[0];if(!file)return;const url=URL.createObjectURL(file);const img=document.getElementById('portrait');img.src=url;img.style.display='block';document.getElementById('placeholder').style.display='none'});
     const modal=document.getElementById('modal');document.getElementById('qrButton').addEventListener('click',()=>{const show=!document.getElementById('credentialRow').classList.contains('qr-active');if(show)startTimer();setInlineQr(show)});
@@ -47,6 +47,7 @@
   </script>
 </body>
 </html>
+
 
 
 
